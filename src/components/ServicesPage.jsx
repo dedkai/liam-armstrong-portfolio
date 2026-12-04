@@ -1,51 +1,17 @@
-import React from "react";
-
-const services = [
-  {
-    title: "Web Development",
-    icon: "💻",
-    description:
-      "Building responsive websites and web applications using HTML, CSS, JavaScript, React, and modern development practices.",
-  },
-  {
-    title: "UI Design",
-    icon: "🎨",
-    description:
-      "Creating clean, attractive, and user-friendly interfaces with clear layouts, consistent styling, and accessible design.",
-  },
-  {
-    title: "Responsive Design",
-    icon: "📱",
-    description:
-      "Designing websites that work properly on phones, tablets, laptops, and desktop computers.",
-  },
-  {
-    title: "Website Maintenance",
-    icon: "🛠️",
-    description:
-      "Updating website content, correcting errors, improving layouts, and maintaining existing websites.",
-  },
-];
+import React, { useEffect, useState } from "react";
+import { api } from "../api";
 
 export default function ServicesPage() {
+  const [services, setServices] = useState([]);
+  const [error, setError] = useState("");
+  useEffect(() => { api.list("services").then((data) => setServices(Array.isArray(data) ? data : [])).catch((requestError) => setError(requestError.message)); }, []);
   return (
-    <section className="section">
-      <div className="container">
-        <p className="eyebrow">WHAT I OFFER</p>
-        <h1>My Services</h1>
-
-        <div className="card-grid">
-          {services.map((service) => (
-            <article className="service-card" key={service.title}>
-              <span className="service-icon">{service.icon}</span>
-
-              <h2>{service.title}</h2>
-
-              <p>{service.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
+    <section className="section"><div className="container">
+      <p className="eyebrow">WHAT I DO</p><h1>Services</h1>
+      {error && <p className="api-error" role="alert">{error}</p>}
+      {!error && services.length === 0 ? <p>Services will appear here once they are added from the admin dashboard.</p> : <div className="card-grid">
+        {services.map((service) => <article className="service-card" key={service._id || service.id}><span className="service-icon" aria-hidden="true">✦</span><h2>{service.title}</h2><p>{service.description}</p></article>)}
+      </div>}
+    </div></section>
   );
 }

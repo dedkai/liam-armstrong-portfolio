@@ -79,6 +79,9 @@ export const addUser = async (req, res, next) => {
 export const updateUser = async (req, res, next) => {
   try {
     const payload = normalizeUserPayload(req.body);
+    // Never replace a stored password with an empty string when the edit form
+    // intentionally omits the password (passwords are not readable/editable).
+    if (!req.body.password) delete payload.password;
     const user = await User.findByIdAndUpdate(req.params.id, payload, {
       new: true,
       runValidators: true,

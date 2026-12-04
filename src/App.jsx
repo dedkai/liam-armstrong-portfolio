@@ -10,13 +10,14 @@ import {
   ReferencesPage,
   ContactPage,
   NotFoundPage,
+  AdminDashboard,
+  AdminResourcePage,
 } from "./components";
 
 function App() {
   return (
     <>
       <NavigationBar />
-
       <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -25,10 +26,11 @@ function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/references" element={<ReferencesPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/:resource" element={<AdminResourcePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-
       <Footer />
     </>
   );

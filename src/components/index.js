@@ -7,3 +7,5 @@ export { default as ServicesPage } from "./ServicesPage";
 export { default as ReferencesPage } from "./ReferencesPage";
 export { default as ContactPage } from "./ContactPage";
 export { default as NotFoundPage } from "./NotFoundPage";
+export { default as AdminDashboard } from "./AdminDashboard";
+export { default as AdminResourcePage } from "./AdminResourcePage";

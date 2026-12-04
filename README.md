@@ -1,16 +1,21 @@
-# React + Vite
+# Portfolio application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + Vite portfolio frontend backed by the Express/MongoDB API in `backend/`.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install frontend dependencies with `npm install`.
+2. Copy `backend/.env.example` to `backend/.env` and set a valid `MONGODB_URI` (never commit credentials).
+3. Install and start the API: `cd backend && npm install && npm run dev` (defaults to `http://localhost:3000`).
+4. In a separate terminal, start the frontend from the repository root: `npm run dev` (defaults to `http://localhost:5173`).
+5. The frontend defaults to `http://localhost:3000/api`. For another API URL, set `VITE_API_URL` in a root `.env` file, for example `VITE_API_URL=https://your-api.example.com/api`.
 
-## React Compiler
+## Admin CRUD
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open `/admin` or use **Admin Dashboard** in the navigation. The dashboard links to CRUD screens for users, projects, services, and references. All list, create, update, and delete requests use the Express API and MongoDB; public projects/services/references are also loaded from that API. The user password is required only when creating an account and is never displayed or re-sent on edit.
 
-## Expanding the Oxlint configuration
+The existing API is currently unauthenticated, as requested for this assignment stage. Do not expose the admin UI/API with private data until authentication and authorization are added. Configure the deployed frontend's `VITE_API_URL` to point to a deployed backend and configure the backend's database and CORS settings for the deployment.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Quality checks
+
+Run `npm run build` and `npm run lint` from the repository root. Start the backend with a valid MongoDB connection to exercise end-to-end CRUD.
